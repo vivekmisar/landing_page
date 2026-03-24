@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  /* Core Palette */
+  --bg: #050505;
+  --surface: #0a0a0a;
+  --surface-2: #121214;
+  --border: #1f1f22;
+  --border-dim: #141417;
+  
+  /* Accents */
+  --accent-blue: #2563eb;
+  --accent-blue-dim: #1e3a8a;
+  --accent-glow: rgba(37, 99, 235, 0.12);
+  --accent-glass: rgba(37, 99, 235, 0.06);
+  --success: #10b981;
+  --success-glow: rgba(16, 185, 129, 0.15);
+  
+  /* Typography */
+  --text-1: #ffffff;
+  --text-2: #a1a1aa;
+  --text-3: #52525b;
+  
+  /* Code Syntax (Dim Phase) */
+  --code-dim-kw: #3f3f46;
+  --code-dim-str: #27272a;
+  
+  /* Code Syntax (Bright Phase) */
+  --code-bright-kw: #60a5fa;
+  --code-bright-str: #34d399;
+  --code-bright-fn: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-1);
+  font-family: 'Geist', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+code, .mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Geist', sans-serif;
+  border: none;
+}
+
+/* Shimmer Button Utility */
+.btn-primary {
+  background: var(--accent-blue);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: scale(1.02);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn-primary:hover::after {
+  left: 100%;
+}
